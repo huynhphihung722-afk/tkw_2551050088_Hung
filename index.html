@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Clone - Giải trí đỉnh cao</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
+  
+  <!-- Thêm style nhỏ cho font chữ nếu cần -->
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+
+<body class="bg-brand-600 text-ink antialiased selection:bg-accent-500 selection:text-white">
+
+  <!-- Nút Skip to content cho Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 bg-accent-500 px-4 py-2 text-white font-bold rounded">
+    Chuyển đến nội dung chính
+  </a>
+
+  <!-- ================= HEADER MỚI ================= -->
+  <header class="fixed w-full top-0 z-50 bg-brand-600/90 backdrop-blur-md border-b border-brand-400 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Cụm Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="bg-accent-500 text-white w-10 h-10 flex items-center justify-center rounded font-bold text-2xl group-hover:bg-accent-600 transition-colors">
+          N
+        </div>
+        <span class="text-accent-500 font-extrabold text-2xl tracking-widest uppercase">Netflix</span>
+      </a>
+
+      <!-- Menu Điều Hướng (Dùng flex div thay vì ul li) -->
+      <nav class="hidden md:flex gap-6 lg:gap-10 text-ink-muted font-medium">
+        <a href="#features-section" class="hover:text-white transition">Đặc quyền</a>
+        <a href="#how-it-works" class="hover:text-white transition">Hướng dẫn</a>
+        <a href="#pricing-tiers" class="hover:text-white transition">Gói dịch vụ</a>
+        <a href="#faq-section" class="hover:text-white transition">Hỗ trợ</a>
+      </nav>
+
+      <!-- Hành động -->
+      <div class="flex items-center gap-4">
+        <a href="#register" class="hidden md:block bg-accent-500 hover:bg-accent-600 text-white px-5 py-2.5 rounded-md font-semibold transition-all">Đăng nhập</a>
+        
+        <!-- Nút Menu Mobile -->
+        <button class="md:hidden text-ink-muted hover:text-white p-2" aria-label="Menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="pt-20">
+
+    <!-- ================= HERO SECTION ĐƯỢC CHIA LẠI LAYOUT ================= -->
+    <section class="relative px-4 py-16 sm:px-6 lg:px-8 lg:py-24 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-12">
+      
+      <!-- Cột Nội Dung (Trái) -->
+      <div class="w-full lg:w-1/2 flex flex-col items-start text-left">
+        <span class="text-accent-500 font-bold uppercase tracking-widest text-sm mb-3">Độc quyền & Không giới hạn</span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+          Thế giới điện ảnh <br> 
+          <span class="text-brand-300 font-light">trong tầm tay bạn.</span>
+        </h1>
+        <p class="text-lg text-ink-muted mb-8 max-w-xl">
+          Thưởng thức hàng ngàn tựa phim bom tấn, phim truyền hình và chương trình tạp kỹ với chất lượng siêu nét 4K. Miễn phí tháng đầu, hủy bất kỳ lúc nào.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row w-full gap-4 max-w-md">
+          <a href="#register" class="bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-8 rounded-lg text-center transition-transform hover:scale-105">Khám phá ngay</a>
+          <a href="#features-section" class="bg-brand-500 border border-brand-400 hover:bg-brand-400 text-white font-bold py-4 px-8 rounded-lg text-center transition-colors">Xem tính năng</a>
+        </div>
+      </div>
+
+      <!-- Cột Hình/Card (Phải) -->
+      <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+        <div class="bg-brand-500 border border-brand-400 w-full max-w-md rounded-3xl p-8 shadow-2xl relative">
+          <!-- Hiệu ứng bóng đỏ phía sau -->
+          <div class="absolute -inset-1 bg-accent-500/20 blur-xl rounded-3xl -z-10"></div>
+          
+          <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-white">Gói Gia Đình</h2>
+            <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Đang Kích Hoạt</span>
+          </div>
+          
+          <div class="space-y-4">
+            <div class="bg-brand-600 p-4 rounded-xl flex justify-between items-center border border-brand-400">
+              <span class="text-ink-muted text-sm">Chủ tài khoản</span>
+              <strong class="text-white">user@studio.com</strong>
+            </div>
+            <div class="bg-brand-600 p-4 rounded-xl flex justify-between items-center border border-brand-400">
+              <span class="text-ink-muted text-sm">Chất lượng</span>
+              <strong class="text-white">4K + HDR</strong>
+            </div>
+            <div class="bg-brand-600 p-4 rounded-xl flex justify-between items-center border border-brand-400">
+              <span class="text-ink-muted text-sm">Số màn hình</span>
+              <strong class="text-white">04 Màn hình</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRENDING MOVIES (Dùng banner cuộn chữ) ================= -->
+    <div class="bg-brand-500 border-y border-brand-400 py-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-6">
+        <span class="text-ink-muted text-sm font-bold uppercase whitespace-nowrap">Đang thịnh hành:</span>
+        <div class="flex flex-wrap gap-4 sm:gap-8 justify-center text-lg font-bold text-brand-300">
+          <span class="hover:text-white cursor-pointer transition">Cậu Bé Mất Tích</span>
+          <span class="text-brand-400 hidden sm:inline">•</span>
+          <span class="hover:text-white cursor-pointer transition">Trò Chơi Con Mực</span>
+          <span class="text-brand-400 hidden sm:inline">•</span>
+          <span class="hover:text-white cursor-pointer transition">Phi vụ triệu đô</span>
+          <span class="text-brand-400 hidden sm:inline">•</span>
+          <span class="hover:text-white cursor-pointer transition">Thợ Săn Quái Vật</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FEATURES SECTION (Đổi cấu trúc Grid sang Article) ================= -->
+    <section id="features-section" class="py-24 bg-brand-600">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Giải trí không giới hạn</h2>
+          <p class="text-ink-muted text-lg">Xem ở bất cứ đâu. Hủy bất cứ lúc nào. Trải nghiệm xem phim mượt mà không bị gián đoạn bởi quảng cáo.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <article class="bg-brand-500 p-8 rounded-2xl border-t-4 border-t-brand-400 hover:border-t-accent-500 transition-all duration-300 shadow-lg group">
+            <div class="w-12 h-12 bg-brand-400 rounded-lg mb-6 group-hover:bg-accent-500 transition-colors"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Xem trên Smart TV</h3>
+            <p class="text-ink-muted">Tận hưởng màn hình lớn trên Smart TV, PlayStation, Xbox, Chromecast, Apple TV và nhiều thiết bị khác.</p>
+          </article>
+
+          <article class="bg-brand-500 p-8 rounded-2xl border-t-4 border-t-brand-400 hover:border-t-accent-500 transition-all duration-300 shadow-lg group">
+            <div class="w-12 h-12 bg-brand-400 rounded-lg mb-6 group-hover:bg-accent-500 transition-colors"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Tải xuống để xem Offline</h3>
+            <p class="text-ink-muted">Lưu nội dung yêu thích vào điện thoại hoặc máy tính bảng để xem khi không có kết nối internet trên máy bay hoặc tàu điện.</p>
+          </article>
+
+          <article class="bg-brand-500 p-8 rounded-2xl border-t-4 border-t-brand-400 hover:border-t-accent-500 transition-all duration-300 shadow-lg group">
+            <div class="w-12 h-12 bg-brand-400 rounded-lg mb-6 group-hover:bg-accent-500 transition-colors"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Tài khoản cho Trẻ em</h3>
+            <p class="text-ink-muted">Tạo hồ sơ riêng với quyền kiểm soát của phụ huynh, mang đến không gian an toàn với các tựa phim hoạt hình thú vị.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS (Đổi sang dạng ngang thay vì danh sách) ================= -->
+    <section id="how-it-works" class="py-20 bg-brand-500">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-white mb-12 text-center">Bắt đầu chỉ với 3 thao tác</h2>
+        
+        <div class="flex flex-col md:flex-row justify-between items-start gap-8 md:gap-4 relative">
+          <!-- Đường nối ngang (chỉ hiện trên Desktop) -->
+          <div class="hidden md:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-brand-400 z-0"></div>
+          
+          <div class="flex-1 text-center relative z-10 w-full">
+            <div class="w-16 h-16 mx-auto bg-brand-600 border-2 border-accent-500 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4">1</div>
+            <h4 class="text-lg font-bold text-white mb-2">Tạo tài khoản</h4>
+            <p class="text-ink-muted text-sm px-4">Nhập email và mật khẩu để thiết lập định danh cá nhân của bạn.</p>
+          </div>
+          
+          <div class="flex-1 text-center relative z-10 w-full">
+            <div class="w-16 h-16 mx-auto bg-brand-600 border-2 border-accent-500 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4">2</div>
+            <h4 class="text-lg font-bold text-white mb-2">Chọn gói xem</h4>
+            <p class="text-ink-muted text-sm px-4">Lựa chọn mức giá phù hợp với thiết bị và nhu cầu chất lượng hình ảnh.</p>
+          </div>
+          
+          <div class="flex-1 text-center relative z-10 w-full">
+            <div class="w-16 h-16 mx-auto bg-accent-500 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 shadow-[0_0_15px_rgba(229,9,20,0.5)]">3</div>
+            <h4 class="text-lg font-bold text-white mb-2">Bắt đầu xem</h4>
+            <p class="text-ink-muted text-sm px-4">Thưởng thức kho tàng giải trí bất tận ngay trên thiết bị của bạn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING TIERS (Thiết kế lại kiểu khác) ================= -->
+    <section id="pricing-tiers" class="py-24 bg-brand-600">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-16 text-center">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Gói cước minh bạch</h2>
+          <p class="text-ink-muted">Không ẩn phí. Đóng theo tháng. Hủy không rườm rà.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          
+          <!-- Box 1 -->
+          <div class="bg-brand-500 border border-brand-400 rounded-2xl p-8 flex flex-col hover:border-brand-300 transition">
+            <h3 class="text-2xl font-bold text-white mb-1">Cơ bản</h3>
+            <p class="text-ink-muted text-sm mb-6">Phù hợp xem cá nhân</p>
+            <div class="text-3xl font-black text-white mb-6">108.000đ<span class="text-sm font-normal text-ink-muted"> /tháng</span></div>
+            <div class="space-y-4 flex-grow mb-8 text-brand-300 text-sm">
+              <p>✓ Độ phân giải 720p (HD)</p>
+              <p>✓ Xem trên Điện thoại, Tablet, Máy tính</p>
+              <p>✓ Tải xuống trên 1 thiết bị</p>
+            </div>
+            <button class="w-full bg-brand-600 border border-brand-400 text-white font-bold py-3 rounded hover:bg-brand-400 transition">Đăng ký Gói Cơ Bản</button>
+          </div>
+
+          <!-- Box 2 (Nổi bật) -->
+          <div class="bg-gradient-to-b from-brand-500 to-brand-600 border-2 border-accent-500 rounded-2xl p-8 flex flex-col relative transform lg:-translate-y-4 shadow-2xl">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent-500 text-white px-4 py-1 rounded-full text-sm font-bold">KHUYÊN DÙNG</div>
+            <h3 class="text-2xl font-bold text-white mb-1">Tiêu chuẩn</h3>
+            <p class="text-ink-muted text-sm mb-6">Tốt nhất cho 2 người</p>
+            <div class="text-4xl font-black text-accent-500 mb-6">220.000đ<span class="text-sm font-normal text-ink-muted"> /tháng</span></div>
+            <div class="space-y-4 flex-grow mb-8 text-white text-sm">
+              <p>✓ Độ phân giải 1080p (Full HD)</p>
+              <p>✓ Xem trên TV, Máy tính, Điện thoại</p>
+              <p>✓ Xem cùng lúc trên 2 thiết bị</p>
+            </div>
+            <button class="w-full bg-accent-500 text-white font-bold py-3 rounded hover:bg-accent-600 transition shadow-lg">Đăng ký Gói Tiêu Chuẩn</button>
+          </div>
+
+          <!-- Box 3 -->
+          <div class="bg-brand-500 border border-brand-400 rounded-2xl p-8 flex flex-col hover:border-brand-300 transition">
+            <h3 class="text-2xl font-bold text-white mb-1">Cao cấp</h3>
+            <p class="text-ink-muted text-sm mb-6">Trải nghiệm rạp chiếu phim</p>
+            <div class="text-3xl font-black text-white mb-6">260.000đ<span class="text-sm font-normal text-ink-muted"> /tháng</span></div>
+            <div class="space-y-4 flex-grow mb-8 text-brand-300 text-sm">
+              <p>✓ Độ phân giải 4K (Ultra HD) + HDR</p>
+              <p>✓ Hỗ trợ Âm thanh không gian</p>
+              <p>✓ Xem cùng lúc trên 4 thiết bị</p>
+            </div>
+            <button class="w-full bg-brand-600 border border-brand-400 text-white font-bold py-3 rounded hover:bg-brand-400 transition">Đăng ký Gói Cao Cấp</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION (Dùng thẻ details/summary cực chuyên nghiệp) ================= -->
+    <section id="faq-section" class="py-20 bg-brand-500">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center text-white mb-10">Câu hỏi thường gặp</h2>
+        
+        <div class="space-y-4">
+          <!-- Item 1 -->
+          <details class="bg-brand-600 border border-brand-400 rounded-lg group cursor-pointer" open>
+            <summary class="font-bold text-lg text-white p-6 outline-none flex justify-between items-center">
+              Netflix khác gì với truyền hình cáp?
+              <span class="text-2xl group-open:rotate-45 transition-transform duration-300 text-accent-500">+</span>
+            </summary>
+            <div class="px-6 pb-6 text-ink-muted border-t border-brand-400 pt-4 mt-2">
+              Truyền hình cáp bắt buộc bạn xem theo khung giờ cố định và chứa rất nhiều quảng cáo. Với Netflix, bạn nắm hoàn toàn quyền kiểm soát: xem bộ phim bạn thích, vào bất cứ thời gian nào, có thể tua đi xem lại tùy ý và tuyệt đối không có quảng cáo xen ngang.
+            </div>
+          </details>
+
+          <!-- Item 2 -->
+          <details class="bg-brand-600 border border-brand-400 rounded-lg group cursor-pointer">
+            <summary class="font-bold text-lg text-white p-6 outline-none flex justify-between items-center">
+              Làm thế nào để hủy gói cước?
+              <span class="text-2xl group-open:rotate-45 transition-transform duration-300 text-accent-500">+</span>
+            </summary>
+            <div class="px-6 pb-6 text-ink-muted border-t border-brand-400 pt-4 mt-2">
+              Rất đơn giản, bạn chỉ cần vào mục "Tài khoản", chọn nút "Hủy tư cách thành viên". Mọi thao tác đều thực hiện trực tuyến, không cần gọi điện, không bị làm khó và hoàn toàn không có phí phạt.
+            </div>
+          </details>
+
+          <!-- Item 3 -->
+          <details class="bg-brand-600 border border-brand-400 rounded-lg group cursor-pointer">
+            <summary class="font-bold text-lg text-white p-6 outline-none flex justify-between items-center">
+              Tôi có thể chia sẻ tài khoản cho bạn bè không?
+              <span class="text-2xl group-open:rotate-45 transition-transform duration-300 text-accent-500">+</span>
+            </summary>
+            <div class="px-6 pb-6 text-ink-muted border-t border-brand-400 pt-4 mt-2">
+              Tài khoản Netflix được thiết kế để những người sống cùng chung một hộ gia đình sử dụng chung. Tùy thuộc vào gói dịch vụ (Tiêu chuẩn hoặc Cao cấp), bạn có thể thiết lập nhiều hồ sơ và xem trên nhiều màn hình cùng một lúc.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BẬT POPUP DẠNG CTA Cuối trang ================= -->
+    <section id="register" class="py-24 bg-brand-600 relative border-t border-brand-400">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-6">Bạn muốn bỏ lỡ những siêu phẩm tiếp theo?</h2>
+        <p class="text-ink-muted mb-10 text-lg">Hàng triệu người đã tham gia. Hãy nhập email để bắt đầu thế giới của riêng bạn.</p>
+        
+        <form class="flex flex-col sm:flex-row justify-center gap-3">
+          <input type="email" required placeholder="Nhập địa chỉ Email của bạn..." 
+                 class="w-full sm:w-96 bg-brand-500 border border-brand-400 text-white px-6 py-4 rounded focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 placeholder-ink-muted/50">
+          <button type="submit" class="bg-accent-500 hover:bg-accent-600 text-white font-bold px-8 py-4 rounded whitespace-nowrap transition-colors text-lg">
+            Khởi tạo tài khoản
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-500 py-12 border-t border-brand-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <p class="text-ink-muted mb-8">Bạn có câu hỏi? Liên hệ: <a href="tel:18000000" class="hover:text-white underline">1800-0000</a></p>
+      
+      <!-- Lưới Link (Thay đổi chia cột khác mẫu cũ) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm text-ink-muted mb-10">
+        <div class="flex flex-col gap-3">
+          <a href="#" class="hover:text-white">Câu hỏi thường gặp</a>
+          <a href="#" class="hover:text-white">Quan hệ với nhà đầu tư</a>
+          <a href="#" class="hover:text-white">Quyền riêng tư</a>
+          <a href="#" class="hover:text-white">Kiểm tra tốc độ</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="hover:text-white">Trung tâm trợ giúp</a>
+          <a href="#" class="hover:text-white">Việc làm</a>
+          <a href="#" class="hover:text-white">Tùy chọn cookie</a>
+          <a href="#" class="hover:text-white">Thông báo pháp lý</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="hover:text-white">Tài khoản</a>
+          <a href="#" class="hover:text-white">Các cách xem</a>
+          <a href="#" class="hover:text-white">Thông tin doanh nghiệp</a>
+          <a href="#" class="hover:text-white">Chỉ có trên Netflix</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="hover:text-white">Trung tâm đa phương tiện</a>
+          <a href="#" class="hover:text-white">Điều khoản sử dụng</a>
+          <a href="#" class="hover:text-white">Liên hệ với chúng tôi</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-brand-400 gap-4">
+        <span>Netflix Việt Nam (Dự án thực hành Sinh viên)</span>
+        <select class="bg-brand-600 border border-brand-400 text-ink-muted px-4 py-2 rounded focus:outline-none">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

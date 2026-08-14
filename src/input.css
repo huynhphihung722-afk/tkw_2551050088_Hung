@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *)); /* sẽ dùng ở buổi 3 */
+
+@theme {
+  /* Màu thương hiệu & Nền */
+  --color-brand-300: #d4d4d8;
+  --color-brand-400: #3f3f46;
+  --color-brand-500: #18181b;
+  --color-brand-600: #09090b;
+
+  /* Màu nhấn (Netflix Red) */
+  --color-accent-500: #e50914;
+  --color-accent-600: #b81d24;
+
+  /* Màu chữ */
+  --color-ink: #ffffff;
+  --color-ink-muted: #a1a1aa;
+
+  /* Bề mặt & Đường viền phụ */
+  --color-surface: #18181b;
+  --color-line: #3f3f46;
+
+  /* Font & Bo góc */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-card: 16px;
+}
