@@ -94,6 +94,18 @@ Dự án thiết kế và phát triển giao diện dịch vụ giải trí / xe
 - ⚠️ **Không push trực tiếp vào branch `main`.**
 - Luôn cập nhật code mới nhất từ `main` trước khi thực hiện task mới:
 
+## 6. Checklist Buổi 2
+Đạt đủ các mục sau mới coi như xong buổi:
+
+[] Đủ 10 section có bố cục, khớp Figma ở màn hình từ 1280px
+[] Không dùng absolute để xếp bố cục chính (chỉ cho badge)
+[] Không có giá trị spacing tùy ý ngoài scale
+[] Khoảng cách dùng gap, không dùng margin trên từng phần tử con
+[] Ba thẻ bảng giá cao bằng nhau, ba nút thẳng hàng
+[] Cảm nhận giữ <figure> / <blockquote> / <cite>; số liệu giữ <dl>
+[] Mọi SVG trang trí có aria-hidden="true"
+[] Ít nhất 4 commit, có tag buoi-2
+
 ```bash
 git checkout main
 git pull origin main
