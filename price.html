@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NETFLIX — Bảng giá dịch vụ</title>
+  <meta name="description"
+    content="Lựa chọn gói dịch vụ NETFLIX phù hợp nhu cầu của bạn. Trải nghiệm chất lượng phim 4K HDR tuyệt hảo không quảng cáo." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./dist/output.css" />
+
+  <!-- Prevent white flash on page load for Dark Mode -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : true;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+
+</head>
+
+<body class="bg-surface text-ink font-sans antialiased">
+
+  <!-- Sentinel element to detect scroll position via IntersectionObserver -->
+  <div id="nav-sentinel" class="absolute top-0 left-0 w-full h-1"></div>
+
+  <a href="#main"
+    class="btn bg-accent-500 text-white sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+    Bỏ qua đến nội dung chính
+  </a>
+
+  <!-- NAVBAR -->
+  <header id="header" class="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur-md transition-shadow">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4" aria-label="Điều hướng chính">
+
+      <a href="./index.html" class="flex items-center gap-2.5 lg:order-1">
+        <span
+          class="grid h-9 w-9 place-items-center rounded-lg bg-accent-500 font-display text-xl font-extrabold text-white">N</span>
+        <span class="font-display text-2xl font-extrabold tracking-wider text-accent-500">NETFLIX</span>
+      </a>
+
+      <div class="flex items-center gap-4 lg:order-3">
+        <button id="theme-toggle" aria-label="Toggle dark mode"
+          class="p-2 text-ink-muted hover:text-accent-500 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <a href="index.html#cta"
+          class="btn btn-ghost hidden lg:inline-flex border border-line px-4 py-2 hover:bg-line">Đăng nhập</a>
+        <a href="price.html"
+          class="btn bg-accent-500 hover:bg-accent-600 text-white font-medium rounded-lg px-4 py-2 transition hidden lg:inline-flex">Đăng
+          ký ngay</a>
+
+        <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden"
+          aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+
+      <ul id="nav-mobile"
+        class="hidden absolute left-0 top-full w-full flex-col bg-surface shadow-2xl border-t border-line lg:static lg:w-auto lg:flex-row lg:items-center lg:gap-8 lg:bg-transparent lg:shadow-none lg:border-none lg:flex">
+        <li>
+          <a href="index.html#tinh-nang"
+            class="block border-b border-line px-5 py-4 text-base font-medium text-ink hover:bg-surface hover:text-accent-500 transition lg:border-none lg:p-0 lg:text-sm lg:text-ink-muted lg:hover:bg-transparent">Tính
+            năng</a>
+        </li>
+
+        <li>
+          <a href="index.html#cach-hoat-dong"
+            class="block border-b border-line px-5 py-4 text-base font-medium text-ink hover:bg-surface hover:text-accent-500 transition lg:border-none lg:p-0 lg:text-sm lg:text-ink-muted lg:hover:bg-transparent">Trải
+            nghiệm</a>
+        </li>
+
+        <li>
+          <a href="price.html"
+            class="block border-b border-line px-5 py-4 text-base font-medium text-ink hover:bg-surface hover:text-accent-500 transition lg:border-none lg:p-0 lg:text-sm lg:text-ink-muted lg:hover:bg-transparent">Bảng
+            giá</a>
+        </li>
+
+        <li>
+          <a href="index.html#cau-hoi"
+            class="block border-b border-line px-5 py-4 text-base font-medium text-ink hover:bg-surface hover:text-accent-500 transition lg:border-none lg:p-0 lg:text-sm lg:text-ink-muted lg:hover:bg-transparent">Câu
+            hỏi</a>
+        </li>
+
+        <li class="flex flex-col gap-3 p-5 lg:hidden">
+          <a href="index.html#cta" class="btn btn-ghost w-full justify-center border border-line">Đăng nhập</a>
+          <a href="price.html"
+            class="btn bg-accent-500 hover:bg-accent-600 text-white w-full justify-center shadow-md py-2.5 rounded-lg">Đăng
+            ký ngay</a>
+        </li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- BẢNG GIÁ -->
+    <section id="bang-gia" aria-labelledby="gia-title" class="bg-brand-600 py-24 border-t border-line">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <p class="text-accent-500 font-bold uppercase tracking-wider text-sm">Bảng giá linh hoạt</p>
+          <h2 id="gia-title" class="font-display mt-3 text-3xl font-extrabold sm:text-4xl text-ink">
+            Chọn gói cước phù hợp với bạn
+          </h2>
+          <p class="mt-4 text-lg text-ink-muted">
+            Thay đổi hoặc hủy bất kỳ lúc nào. Không cam kết ràng buộc, không phí ẩn.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 items-center gap-8 max-w-5xl mx-auto">
+          <!-- Gói 1 -->
+          <div
+            class="card p-8 border border-line bg-brand-500 shadow-sm hover:border-accent-500/50 transition rounded-card relative">
+            <h3 class="text-xl font-bold font-display text-ink">Cơ Bản</h3>
+            <p class="mt-2 text-sm text-ink-muted">
+              Phù hợp cho nhu cầu cá nhân xem phim hàng ngày.
+            </p>
+            <div class="mt-6 mb-6 pb-6 border-b border-line">
+              <span class="font-display text-4xl font-extrabold text-ink">70.000đ</span>
+              <span class="text-ink-muted">/ tháng</span>
+            </div>
+            <ul class="space-y-4 text-sm text-ink mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Chất lượng Full HD (1080p)
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Xem cùng lúc trên 1 thiết bị
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Hoàn toàn không quảng cáo
+              </li>
+            </ul>
+            <a href="index.html#cta"
+              class="btn btn-ghost w-full border border-line bg-surface hover:bg-line text-ink rounded-lg py-3">Chọn gói
+              Cơ Bản</a>
+          </div>
+
+          <!-- Gói 2 -->
+          <div
+            class="card p-8 border-2 border-accent-500 bg-brand-500 shadow-2xl shadow-accent-500/10 transition rounded-card relative">
+            <div
+              class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide shadow-md">
+              Phổ biến nhất
+            </div>
+            <h3 class="text-xl font-bold font-display text-ink">
+              Tiêu Chuẩn
+            </h3>
+            <p class="mt-2 text-sm text-ink-muted">
+              Lựa chọn hoàn hảo dành cho gia đình nhỏ.
+            </p>
+            <div class="mt-6 mb-6 pb-6 border-b border-line">
+              <span class="font-display text-5xl font-extrabold text-accent-500">120.000đ</span>
+              <span class="text-ink-muted">/ tháng</span>
+            </div>
+            <ul class="space-y-4 text-sm text-ink mb-8">
+              <li class="flex items-start gap-3 font-medium">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Chất lượng 2K Quad HD
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Xem cùng lúc trên 2 thiết bị
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Tải về xem phim ngoại tuyến
+              </li>
+            </ul>
+            <a href="index.html#cta"
+              class="btn bg-accent-500 hover:bg-accent-600 text-white font-bold w-full rounded-lg shadow-lg shadow-accent-500/30 py-4 text-lg transition">Bắt
+              đầu ngay</a>
+          </div>
+
+          <!-- Gói 3 -->
+          <div
+            class="card p-8 border border-line bg-brand-500 shadow-sm hover:border-accent-500/50 transition rounded-card relative">
+            <h3 class="text-xl font-bold font-display text-ink">
+              Cao Cấp
+            </h3>
+            <p class="mt-2 text-sm text-ink-muted">
+              Trải nghiệm âm thanh và hình ảnh đỉnh cao.
+            </p>
+            <div class="mt-6 mb-6 pb-6 border-b border-line">
+              <span class="font-display text-4xl font-extrabold text-ink">180.000đ</span>
+              <span class="text-ink-muted">/ tháng</span>
+            </div>
+            <ul class="space-y-4 text-sm text-ink mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Chất lượng Ultra HD 4K + HDR
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Xem cùng lúc trên 4 thiết bị
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd"></path>
+                </svg>
+                Âm thanh vòm Spatial Audio
+              </li>
+            </ul>
+            <a href="index.html#cta"
+              class="btn btn-ghost w-full border border-line bg-surface hover:bg-line text-ink rounded-lg py-3">Chọn gói
+              Cao Cấp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-600 border-t border-line py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="lg:col-span-1">
+          <a href="./index.html" class="flex items-center gap-2.5">
+            <span
+              class="grid h-8 w-8 place-items-center rounded bg-accent-500 font-display font-bold text-white">N</span>
+            <span class="font-display text-lg font-extrabold tracking-wider text-accent-500">NETFLIX</span>
+          </a>
+          <p class="mt-4 text-sm text-ink-muted leading-relaxed">Nền tảng xem phim trực tuyến hàng đầu mang lại không
+            gian giải trí đỉnh cao cho mọi gia đình.</p>
+        </div>
+
+        <nav aria-labelledby="footer-sp">
+          <h2 id="footer-sp" class="font-bold text-ink">Nội dung</h2>
+          <ul class="mt-4 space-y-3 text-sm text-ink-muted">
+            <li><a href="index.html#tinh-nang" class="hover:text-accent-500 transition">Tính năng</a></li>
+            <li><a href="price.html" class="hover:text-accent-500 transition">Bảng giá</a></li>
+            <li><a href="index.html#cach-hoat-dong" class="hover:text-accent-500 transition">Trải nghiệm</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-ht">
+          <h2 id="footer-ht" class="font-bold text-ink">Hỗ trợ</h2>
+          <ul class="mt-4 space-y-3 text-sm text-ink-muted">
+            <li><a href="index.html#cau-hoi" class="hover:text-accent-500 transition">Câu hỏi thường gặp</a></li>
+            <li><a href="tel:+842873001234" class="hover:text-accent-500 transition">028 7300 1234</a></li>
+            <li><a href="mailto:hotro@netflix.com" class="hover:text-accent-500 transition">hotro@netflix.com</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="font-bold text-ink">Trụ sở chính</h2>
+          <address class="mt-4 text-sm not-italic text-ink-muted leading-relaxed">
+            128 Nguyễn Văn Cừ, Phường An Hòa<br />
+            Quận Ninh Kiều, Cần Thơ
+          </address>
+        </div>
+      </div>
+
+      <div
+        class="mt-12 border-t border-line pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-ink-muted gap-4">
+        <p>© 2026 NETFLIX. Bài thực hành môn Thiết kế Web.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-accent-500 transition">Điều khoản</a>
+          <a href="#" class="hover:text-accent-500 transition">Bảo mật</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <button id="to-top" aria-label="Lên đầu trang"
+    class="fixed bottom-6 right-6 z-50 hidden h-12 w-12 place-items-center rounded-full bg-accent-500 text-white shadow-lg hover:bg-accent-600 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
