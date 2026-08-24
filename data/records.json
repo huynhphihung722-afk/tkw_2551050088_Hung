@@ -1,0 +1,47 @@
+[
+    {
+        "id": "NFLX-ST4-01",
+        "title": "Stranger Things 4",
+        "category": "Phim bộ",
+        "status": "da-chot",
+        "duration": "9 tập • 4K HDR",
+        "views": 140000000,
+        "date": "2026-07-26"
+    },
+    {
+        "id": "NFLX-WED-02",
+        "title": "Wednesday",
+        "category": "Phim bộ",
+        "status": "da-chot",
+        "duration": "8 tập • Full HD",
+        "views": 125000000,
+        "date": "2026-07-25"
+    },
+    {
+        "id": "NFLX-IRM-03",
+        "title": "The Irishman",
+        "category": "Phim điện ảnh",
+        "status": "huy",
+        "duration": "209 phút • 4K",
+        "views": 45000000,
+        "date": "2026-07-24"
+    },
+    {
+        "id": "NFLX-CBP-04",
+        "title": "Cyberpunk: Edgerunners",
+        "category": "Hoạt hình",
+        "status": "da-chot",
+        "duration": "10 tập • Full HD",
+        "views": 89000000,
+        "date": "2026-07-23"
+    },
+    {
+        "id": "NFLX-ODP-05",
+        "title": "Our Planet II",
+        "category": "Phim tài liệu",
+        "status": "dang-xu-ly",
+        "duration": "4 tập • 4K HDR",
+        "views": 62000000,
+        "date": "2026-07-22"
+    }
+]
